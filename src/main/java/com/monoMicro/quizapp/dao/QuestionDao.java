@@ -1,0 +1,23 @@
+package com.monoMicro.quizapp.dao;
+
+import com.monoMicro.quizapp.model.Question;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.NativeQuery;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+
+@Repository
+public interface QuestionDao extends JpaRepository<Question, Integer> {
+
+    List<Question> getQuestionsByCategory(String category);
+
+    List<Question> findByCategory(String category);
+
+    @Query(value = "select * from question q where q.category = :category order by RANDOM() LIMIT :numQ", nativeQuery = true)
+    List<Question> findRandomQuestionByCategory(String category, int numQ);
+
+
+}
